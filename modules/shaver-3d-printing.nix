@@ -5,6 +5,7 @@
       packages = [
         pkgs.prusa-slicer
         pkgs.orca-slicer
+        pkgs.bambu-studio
       ];
     };
 }
