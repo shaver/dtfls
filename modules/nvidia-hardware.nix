@@ -21,7 +21,7 @@
         nvidiaSettings = true;
       };
 
-      environment.systemPackages = [ pkgs.nvtopPackages.nvidia ];
+      environment.systemPackages = [ pkgs.nvtop ];
 
       # don't compile the CUDA stuff if we don't have to
       # TURNS OUT that this cache is slow as shit so it's faster to build ourselves
