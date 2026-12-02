@@ -6,6 +6,7 @@
     "jiaoshijie-undotree": "github:jiaoshijie/undotree",
     "jjsigns-nvim": "github:shaver/jjsigns.nvim",
     "nix-darwin": "github:nix-darwin/nix-darwin/master",
+    "nix-flatpak": "github:gmodena/nix-flatpak",
     "nix-gaming": "github:fufexan/nix-gaming",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
     "noctalia": "github:noctalia-dev/noctalia/cachix",
@@ -68,6 +69,15 @@
     "rev": "1722c669c27ac41528d73e4933f4bbede026f34b",
     "narHash": "sha256-ODt8fCTzG7Ijfja5S9j9Ea9Gle0XJrbeVRwuCG58ut8=",
     "lastModified": 1796097184,
+    "public": true
+  },
+  "nix-flatpak": {
+    "type": "github",
+    "owner": "gmodena",
+    "repo": "nix-flatpak",
+    "rev": "02656785ab214fa1c9655f1beaaf0269eeeec2ca",
+    "narHash": "sha256-f7Z4PmfnRxf7+37NN48ep+KsQauGtL5REE99pJtMNp8=",
+    "lastModified": 1791644268,
     "public": true
   },
   "nix-gaming": {

@@ -15,6 +15,7 @@
       moonshine-and-buddy # headless game streaming
       airplay-server
       airplay-client
+      shaver-3d-printing
     ];
 
     # disable the extraneous audio outputs

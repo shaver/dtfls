@@ -112,3 +112,6 @@ nixpkgs = "nixpkgs"
 
 [inputs.tack]
 url = "github:manic-systems/tack"
+
+[inputs.nix-flatpak]
+url = "github:gmodena/nix-flatpak"
