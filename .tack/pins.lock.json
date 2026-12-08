@@ -13,6 +13,7 @@
     "nvf": "github:notashelf/nvf",
     "pi": "github:lukasl-dev/pi.nix",
     "proton-cachyos": "github:powerofthe69/proton-cachyos-nix",
+    "rex": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz",
     "sops-nix": "github:Mic92/sops-nix",
     "tack": "github:manic-systems/tack",
     "tailscale": "github:tailscale/tailscale",
@@ -136,6 +137,12 @@
     "narHash": "sha256-isL3OSy91TNSZ0A1Fq8IUhvEYMyCgAG1c//wKwAxiBc=",
     "lastModified": 1796225280,
     "public": true
+  },
+  "rex": {
+    "type": "tarball",
+    "url": "https://pkgs.superlogical.com/rex/nix/preview/1.0.2-preview.2.tar.gz",
+    "narHash": "sha256-PfLZ6K96cigrpxNl8zm9z2BY66Ww+g8igcsvqk9F16s=",
+    "lastModified": 1796686078
   },
   "sops-nix": {
     "type": "github",

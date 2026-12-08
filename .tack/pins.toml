@@ -115,3 +115,6 @@ url = "github:manic-systems/tack"
 
 [inputs.nix-flatpak]
 url = "github:gmodena/nix-flatpak"
+
+[inputs.rex]
+url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"

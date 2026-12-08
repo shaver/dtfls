@@ -16,6 +16,7 @@
       airplay-server
       airplay-client
       shaver-3d-printing
+      rex
     ];
 
     # disable the extraneous audio outputs
