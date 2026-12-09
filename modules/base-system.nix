@@ -12,6 +12,9 @@
 
       programs.zsh.enable = true;
       time.timeZone = lib.mkDefault "America/Toronto";
+      environment.variables = {
+        TZ = lib.mkDefault "America/Toronto";
+      };
 
       services.openssh.enable = lib.mkDefault true;
 
