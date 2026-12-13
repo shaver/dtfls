@@ -6,6 +6,9 @@
 # Show a list of important hotkeys.
 "Mod+Shift+Slash" = "cheatsheet-toggle"
 
+"Mod+Tab"       = "spawn noctalia msg window-switcher hold"
+"Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
+
 # Programs: terminal, app launcher, screen locker.
 "Mod+T"                 = { action = "spawn alacritty", repeat = false }
 "Mod+Space"             = "spawn noctalia msg panel-toggle launcher"
@@ -152,9 +155,9 @@
 
 # Screenshots via noctalia. shaver: reminder, Fn-Del = PrtScr
 "Print"      = "spawn noctalia msg screenshot-region"
+"Mod+Alt+4"  = "spawn noctalia msg screenshot-region"
 "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen"
 # noctalia has no window screenshot; niri's screenshot-window has no equivalent.
-# "Alt+Print" = ...
 
 # Escape hatch for keyboard shortcuts inhibition.
 "Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
