@@ -23,6 +23,8 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       inherit systems;
 
+      flake.inputs = inputs;
+
       imports = lists.flatten [
         flake-parts.flakeModules.modules
         (importsFromDirectoryTree ./modules)
