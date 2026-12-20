@@ -68,12 +68,22 @@
           runtimeInputs = [ pkgs.coreutils ];
           text = ''
             # set each GPU's power limit to ${summary}
-            ${nvidia-smi} --query-gpu=index,power.default_limit --format=csv,noheader,nounits |
-              while IFS=', ' read -r idx default_w; do
-                ${computeLimit}
-                echo "GPU $idx: default ''${default_w}W -> ''${limit_w}W"
-                ${nvidia-smi} -i "$idx" -pl "$limit_w"
-              done
+            # nvidia-smi reports errors on stdout, so check for failure before parsing
+            if ! gpus=$(${nvidia-smi} --query-gpu=index,power.default_limit --format=csv,noheader,nounits); then
+              echo "nvidia-smi failed: $gpus" >&2
+              # expected after switching driver versions without rebooting;
+              # the limit will be set on next boot
+              if [[ "$gpus" == *"Driver/library version mismatch"* ]]; then
+                exit 0
+              fi
+              exit 1
+            fi
+
+            while IFS=', ' read -r idx default_w; do
+              ${computeLimit}
+              echo "GPU $idx: default ''${default_w}W -> ''${limit_w}W"
+              ${nvidia-smi} -i "$idx" -pl "$limit_w"
+            done <<< "$gpus"
           '';
         };
       in
