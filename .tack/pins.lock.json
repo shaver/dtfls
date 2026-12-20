@@ -157,18 +157,18 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "tack",
-    "rev": "c1b75483b4dee11764b2e0afbd356c433926ce61",
-    "narHash": "sha256-0/hW7AIoKrs6n0FARvUkYEjOtp2aiK3hzg6ONbPn66k=",
-    "lastModified": 1797469642,
+    "rev": "9c920dc8906f9601065ee43f28672a4c16635b70",
+    "narHash": "sha256-U/CPLXRS5vsNLKGJz1OxwtF5lL1FtoL8Z7S4/agvSRU=",
+    "lastModified": 1797781091,
     "public": true
   },
   "tailscale": {
     "type": "github",
     "owner": "tailscale",
     "repo": "tailscale",
-    "rev": "6f3a7a0da92249fbf42880a18bb4649567fda9cb",
-    "narHash": "sha256-ZHgSgaQWle5TIoGBOd58UoDzw/jt/0UcBqNfYwiP8QE=",
-    "lastModified": 1797643530,
+    "rev": "9f221eac4410551bd6e35508e0f6f908064388bc",
+    "narHash": "sha256-cQVEob8pi/1jgfRdA3/r+bBhrb9cbePfkVlieMkJMGM=",
+    "lastModified": 1797785528,
     "public": true
   },
   "umbriel": {
