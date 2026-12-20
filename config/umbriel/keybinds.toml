@@ -96,9 +96,9 @@
 "Mod+Ctrl+Shift+WheelUp"   = "column-move-right"
 "Mod+Ctrl+Shift+WheelDown" = "column-move-left"
 
-"Mod+1"       = "workspace-switch 1"
-"Mod+2"       = "workspace-switch 2"
-"Mod+3"       = "workspace-switch 3"
+"Mod+1"       = "workspace-switch BROWSER"
+"Mod+2"       = "workspace-switch CHAT"
+"Mod+3"       = "workspace-switch GAMES"
 "Mod+4"       = "workspace-switch 4"
 "Mod+5"       = "workspace-switch 5"
 "Mod+6"       = "workspace-switch 6"
