@@ -97,10 +97,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst?lastModified=1797460341&rev=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-    "lastModified": 1797460341
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst?lastModified=1796087880&rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
+    "lastModified": 1796087880
   },
   "noctalia": {
     "type": "github",
@@ -166,9 +166,9 @@
     "type": "github",
     "owner": "tailscale",
     "repo": "tailscale",
-    "rev": "ffcc7836f32ef45312cd1c993369f44812d563e1",
-    "narHash": "sha256-1uifv5X7Us8qtjNm/itvbgnAsHmxT9H8QDWwujRl2WI=",
-    "lastModified": 1796411462,
+    "rev": "6f3a7a0da92249fbf42880a18bb4649567fda9cb",
+    "narHash": "sha256-ZHgSgaQWle5TIoGBOd58UoDzw/jt/0UcBqNfYwiP8QE=",
+    "lastModified": 1797643530,
     "public": true
   },
   "umbriel": {
