@@ -15,7 +15,6 @@ name  = "Mike Shaver"
 
 [[--scope]]
 --when.repositories = ["~/ts/"]
---when.hostnames    = ["alchemist"]
 [--scope.user]
 email = "shaver@tailscale.com"
 [--scope.templates]
