@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Print or change the title of a 3MF file."""
+
+import argparse
+import copy
+import html
+import os
+import re
+import shutil
+import sys
+import tempfile
+import zipfile
+from xml.sax.saxutils import escape
+
+MODEL = "3D/3dmodel.model"
+
+# The XML is edited as bytes rather than parsed and reserialized, so everything
+# except the title survives exactly as it was.
+TITLE = re.compile(
+    rb"""(?P<open><metadata\s(?:[^>]*\s)?name\s*=\s*["']Title["'][^>]*?)"""
+    rb"""(?:/>|>(?P<text>[^<]*)</metadata\s*>)"""
+)
+MODEL_TAG = re.compile(rb"<model(?:\s[^>]*)?>")
+
+
+def find_title(xml):
+    """Match the document's title, which must come before <resources>."""
+    end = xml.find(b"<resources")
+    return TITLE.search(xml, 0, end if end >= 0 else len(xml))
+
+
+def get_title(xml):
+    match = find_title(xml)
+    if match is None:
+        return None
+    return html.unescape((match["text"] or b"").decode())
+
+
+def set_title(xml, title):
+    text = escape(title.replace("\n", " ")).encode()
+    if match := find_title(xml):
+        start, end = match.span()
+        element = match["open"] + b">" + text + b"</metadata>"
+    elif match := MODEL_TAG.search(xml):
+        start = end = match.end()
+        element = b'<metadata name="Title">' + text + b"</metadata>"
+    else:
+        raise ValueError(f"no <model> element in {MODEL}")
+    return xml[:start] + element + xml[end:]
+
+
+def replace_model(path, xml):
+    """Rewrite the archive with a new model, swapping it in once complete."""
+    path = os.path.realpath(path)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".3mf-title-")
+    try:
+        with os.fdopen(fd, "wb") as out:
+            with zipfile.ZipFile(path) as src, zipfile.ZipFile(out, "w") as dst:
+                dst.comment = src.comment
+                for info in src.infolist():
+                    data = xml if info.filename == MODEL else src.read(info)
+                    # Writing modifies the ZipInfo, so don't hand over src's.
+                    dst.writestr(copy.copy(info), data)
+        shutil.copymode(path, tmp)
+        os.replace(tmp, path)
+    except BaseException:
+        os.unlink(tmp)
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", help="3MF file")
+    parser.add_argument("title", nargs="?", help="new title (added if missing)")
+    args = parser.parse_args()
+
+    try:
+        with zipfile.ZipFile(args.file) as archive:
+            if MODEL not in archive.namelist():
+                raise ValueError(f"no {MODEL} in archive")
+            xml = archive.read(MODEL)
+
+        if args.title is not None:
+            replace_model(args.file, set_title(xml, args.title))
+        elif (title := get_title(xml)) is not None:
+            print(title)
+        else:
+            raise ValueError("no title")
+    except (OSError, ValueError, zipfile.BadZipFile) as err:
+        sys.exit(f"{parser.prog}: {args.file}: {err}")
+
+
+if __name__ == "__main__":
+    main()
