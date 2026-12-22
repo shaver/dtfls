@@ -22,6 +22,8 @@
         lsof
         file
         git # for flake management
+        unzip
+        zip
       ];
 
       # have to force this config globally, see
