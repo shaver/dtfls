@@ -113,8 +113,8 @@ nixpkgs = "nixpkgs"
 [inputs.tack]
 url = "github:manic-systems/tack"
 
-[inputs.nix-flatpak]
-url = "github:gmodena/nix-flatpak"
-
 [inputs.rex]
 url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
+
+[inputs.bambu-studio]
+url = "github:shaver/bambu-studio-nix"
