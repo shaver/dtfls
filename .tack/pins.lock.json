@@ -6,6 +6,7 @@
     "hjem": "github:feel-co/hjem",
     "jiaoshijie-undotree": "github:jiaoshijie/undotree",
     "jjsigns-nvim": "github:shaver/jjsigns.nvim",
+    "nib": "github:manic-systems/nib",
     "nix-darwin": "github:nix-darwin/nix-darwin/master",
     "nix-gaming": "github:fufexan/nix-gaming",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
@@ -76,6 +77,15 @@
     "rev": "f5f5cefef0945cc00ba914584275f9cef8c2e792",
     "narHash": "sha256-nZu61pIkd85nISneMBy82ZZPB7Wj85Uy2LsOoWo99CE=",
     "lastModified": 1756327939
+  },
+  "nib": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nib",
+    "rev": "7af349f0ee1704357604840715a042448f4969ed",
+    "narHash": "sha256-0li1Lb7tR4aQkHpajiPWhHPMLckNXpCF9ldkXfsk/Yg=",
+    "lastModified": 1798405490,
+    "public": true
   },
   "nix-darwin": {
     "type": "github",

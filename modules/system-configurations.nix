@@ -34,6 +34,9 @@ let
   makeConfiguration =
     hostname: data: os:
     (builderForOS os) {
+
+      specialArgs.inputs = import ./.tack; # for nib
+
       modules = [
         flake.modules.${os}.${hostname}
         { networking.hostName = hostname; }

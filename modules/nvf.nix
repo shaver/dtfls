@@ -19,6 +19,7 @@ let
         name = "undotree";
         src = inputs.jiaoshijie-undotree;
       };
+      nib = inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default;
     in
     {
       vim = {
@@ -51,9 +52,29 @@ let
         lsp = {
           enable = true;
           formatOnSave = true;
-          servers.nixd.settings.nixd = {
-            nixpkgs.expr = "import <nixpkgs> {}";
-            nixos.expr = "(builtins.getFlake \"/home/shaver/dtfls\").nixosConfigurations.splashdown.options";
+          servers = {
+            nib = {
+              cmd = lib.mkDefault [
+                (lib.getExe nib)
+                "lsp"
+              ];
+              filetypes = [ "nix" ];
+              root_markers = [
+                ".nib.toml"
+                ".nib"
+                "flake.nix"
+                ".git"
+                ".jj"
+              ];
+              settings = {
+                nib = {
+                };
+              };
+            };
+            nixd.settings.nixd = {
+              nixpkgs.expr = "import <nixpkgs> {}";
+              nixos.expr = "(builtins.getFlake \"/home/shaver/dtfls\").nixosConfigurations.splashdown.options";
+            };
           };
           trouble.enable = true;
         };
@@ -72,7 +93,7 @@ let
             extensions.render-markdown-nvim.enable = true;
           };
           nix = {
-            enable = true;
+            enable = false;
             lsp.servers = [ "nixd" ];
             format = {
               enable = true;
@@ -483,7 +504,7 @@ let
 
         # ── Extra system packages ─────────────────────────────────────────────
         extraPackages = with pkgs; [
-          nixd
+          nib
           nixfmt
           gopls
           golangci-lint

@@ -118,3 +118,6 @@ url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
 
 [inputs.bambu-studio]
 url = "github:shaver/bambu-studio-nix"
+
+[inputs.nib]
+url = "github:manic-systems/nib"
